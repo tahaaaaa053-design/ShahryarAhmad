@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shahryar Ahmad | Portfolio</title>
+<meta name="claude:search" content="A clean navy and white personal portfolio website for Shahryar Ahmad, a chemistry student, with pages for home, about, education, experience, skills and contact. Works as an online resume.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark;--bg:#fff;--ink:#14213d;--line:#dbe1ea;--accent:#a85a00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1628;--ink:#e9eef7;--line:#2a3852;--accent:#ffb454}}
+:root[data-theme=dark]{--bg:#0d1628;--ink:#e9eef7;--line:#2a3852;--accent:#ffb454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 'Source Sans 3',system-ui,sans-serif}
+.wrap{max-width:860px;margin:auto;padding:0 22px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+button{font:600 1rem 'Source Sans 3',system-ui,sans-serif;cursor:pointer;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink);padding:6px 0}
+button:hover,nav button[aria-current=page]{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cta{background:var(--ink);color:var(--bg);padding:12px 28px;border-radius:4px;margin-top:18px}
+h1,h2{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(2.3rem,7vw,4rem);margin:64px 0 18px}
+h2{font-size:1.35rem;margin:0 0 4px}
+.lead{font-size:1.25rem;max-width:60ch}
+.row{padding:26px 0;border-top:1px solid var(--line)}
+.row p{margin:0;max-width:65ch}
+main{min-height:60vh;padding-bottom:48px}
+</style>
+</head>
+<body>
+<nav class="wrap" id="nav" aria-label="Main"></nav>
+<main class="wrap" id="main"></main>
+<script>
+// ===== EDIT YOUR DETAILS HERE =====
+const pages=[
+{id:'home',tab:'Home',title:'Shahryar Ahmad',lead:'BS Chemistry student at GCU Lahore',rows:[['Introduction','I am a Chemistry student with a strong interest in the cosmetics industry and cancer treatment. I have teaching experience and hands-on experience in laboratory work.']]},
+{id:'about',tab:'About',title:'About me',lead:'Using chemistry to build a career and help people.',rows:[['Career goal','I want to work in the cosmetics industry.'],['Purpose','I also want to work on cancer treatment, for the welfare of people.']]},
+{id:'education',tab:'Education',title:'Education',rows:[['BS Chemistry','GCU Lahore (in progress)']]},
+{id:'experience',tab:'Experience',title:'Experience',rows:[['Teacher, Unique Science Academy','Taught students at the academy.'],['Laboratory work','Considerable hands-on experience in the lab.']]},
+{id:'skills',tab:'Skills',title:'Skills',rows:[['Laboratory work','Practical experience in a chemistry lab setting.'],['Teaching','Experience teaching at an academy.']]},
+{id:'contact',tab:'Contact',title:'Contact me',lead:'Get in touch using any of these.',rows:[['Email','[you@example.com]'],['Phone','[Phone number]'],['LinkedIn','[Profile link]']]}
+];
+// ==================================
+const $=id=>document.getElementById(id);
+function show(id){
+ const p=pages.find(q=>q.id===id)||pages[0];
+ $('nav').innerHTML=pages.map(q=>`<button data-go="${q.id}" ${q===p?'aria-current="page"':''}>${q.tab}</button>`).join('');
+ $('main').innerHTML=`<h1>${p.title}</h1>${p.lead?`<p class="lead">${p.lead}</p>`:''}`
+  +(p.id==='home'?'<button class="cta" data-go="contact">Contact me</button><div style="height:40px"></div>':'')
+  +p.rows.map(r=>`<div class="row"><h2>${r[0]}</h2><p>${r[1]}</p></div>`).join('')
+  +(p.id==='contact'?'':p.id==='home'?'<button class="cta" data-go="about">Read about me</button>':'<button class="cta" data-go="contact">Contact me</button>');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;try{history.replaceState(null,'','#'+b.dataset.go)}catch(x){}show(b.dataset.go);scrollTo(0,0)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
